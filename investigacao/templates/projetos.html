@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Projetos de Investigação</title>
+</head>
+<body>
+    <h1>Projetos de Investigação</h1>
+    <ul>
+        {% for projeto in projetos %}
+        <li>
+            <strong>{{ projeto.titulo }}</strong> (Coord.: {{ projeto.coordenador.nome }})
+            <p>Equipa: 
+                {% for membro in projeto.equipa.all %}
+                    {{ membro.nome }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+            <ul>
+                {% for entregavel in projeto.entregaveis.all %}
+                <li>{{ entregavel.tipo }} - {{ entregavel.data_entrega }} (<a href="{{ entregavel.link }}">Link</a>)</li>
+                {% empty %}
+                <li>Sem entregáveis.</li>
+                {% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

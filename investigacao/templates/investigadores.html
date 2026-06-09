@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Investigadores</title>
+</head>
+<body>
+    <h1>Investigadores</h1>
+    <ul>
+        {% for investigador in investigadores %}
+        <li>
+            <strong>{{ investigador.nome }}</strong>
+            <p>Coordena: 
+                {% for proj in investigador.coordena.all %}
+                    {{ proj.titulo }}{% if not forloop.last %}, {% endif %}
+                {% empty %}Nenhum{% endfor %}
+            </p>
+            <p>Associado em: 
+                {% for proj in investigador.associado.all %}
+                    {{ proj.titulo }}{% if not forloop.last %}, {% endif %}
+                {% empty %}Nenhum{% endfor %}
+            </p>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
